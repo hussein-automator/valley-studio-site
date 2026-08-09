@@ -388,7 +388,7 @@ function EstimatePage() {
   );
 }
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ message }: { message?: string | undefined }) {
   if (!message) return null;
   return (
     <p className="mt-2 inline-flex items-center gap-2 text-xs text-primary">
@@ -408,9 +408,9 @@ function Field({
   label: string;
   value: string;
   onChange: (v: string) => void;
-  error?: string;
-  placeholder?: string;
-  inputMode?: "numeric" | "tel" | "email";
+  error?: string | undefined;
+  placeholder?: string | undefined;
+  inputMode?: "numeric" | "tel" | "email" | undefined;
 }) {
   const id = label.toLowerCase().replace(/\s+/g, "-");
   return (
