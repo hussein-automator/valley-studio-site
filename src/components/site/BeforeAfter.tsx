@@ -60,18 +60,17 @@ export function BeforeAfter({ before, after, title, detail }: Props) {
           loading="lazy"
           className="absolute inset-0 size-full object-cover"
         />
-        <div
-          className="absolute inset-0 overflow-hidden"
-          style={{ width: `${reveal}%`, transition: dragging ? "none" : "width 260ms ease-out" }}
-        >
-          <img
-            src={before}
-            alt={`${title} before repair`}
-            loading="lazy"
-            className="absolute inset-0 h-full object-cover"
-            style={{ width: frameRef.current?.offsetWidth ?? "100%", maxWidth: "none" }}
-          />
-        </div>
+        <img
+          src={before}
+          alt={`${title} before repair`}
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover"
+          style={{
+            clipPath: `inset(0 ${100 - reveal}% 0 0)`,
+            transition: dragging ? "none" : "clip-path 260ms ease-out",
+          }}
+        />
+
 
         <div
           className="pointer-events-none absolute inset-y-0 w-px bg-primary"
