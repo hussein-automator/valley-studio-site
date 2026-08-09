@@ -78,7 +78,7 @@ function GalleryPage() {
             <Reveal
               key={item.id}
               delay={i * 80}
-              className={i === 0 ? "lg:col-span-2" : undefined}
+              className={i === 0 ? "lg:col-span-2" : ""}
             >
               <BeforeAfter
                 before={item.before}
